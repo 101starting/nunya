@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>NUNYA — film</title>
+<style>
+  @font-face { font-family: "Geist"; src: url("/fonts/geist-600.ttf") format("truetype"); font-weight: 600; }
+  @font-face { font-family: "Geist"; src: url("/fonts/geist-500.ttf") format("truetype"); font-weight: 500; }
+  @font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono-500.ttf") format("truetype"); font-weight: 500; }
+  @font-face { font-family: "Bricolage"; src: url("/fonts/bricolage-700.ttf") format("truetype"); font-weight: 700; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: fixed; inset: 0; }
+  canvas { display: block; }
+  #type { position: fixed; inset: 0; pointer-events: none; font-family: "Geist", sans-serif; color: #ecefe8; }
+  .copy { position: absolute; font-weight: 600; letter-spacing: -0.045em; line-height: 0.98; white-space: nowrap; }
+  .line { display: block; overflow: hidden; padding: 0.06em 0.08em 0.16em; margin: -0.06em -0.08em -0.16em; }
+  .ch { display: inline-block; will-change: transform; }
+  .lime { color: #c6ff4a; }
+  .acc { font-family: "Bricolage", sans-serif; font-weight: 700; letter-spacing: -0.055em; }
+  .mono { font-family: "Geist Mono", monospace; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; }
+  #end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+</style>
+<script type="importmap">{ "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }</script>
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="type"></div>
+  <script type="module" src="./film.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+node_modules
+.next
+out
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+.vercel
+.env*
+.e2e
+.video
+
+# large renders: kept locally, not in git
+brand/**/*.mp4
+!brand/nunya-logo-reveal-*.mp4
