@@ -105,8 +105,9 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <ContractPill className="hidden xl:inline-flex" />
+          <ContractPill compact className="inline-flex xl:hidden" />
           <XLink className="hidden lg:inline-flex" />
           <span
             className="hidden items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-fog sm:inline-flex"
@@ -124,7 +125,7 @@ export function Navbar() {
           <SoundToggle />
           <WalletButton compact />
           <button
-            className="relative ml-1 flex h-9 w-9 items-center justify-center rounded-full border border-line md:hidden"
+            className="relative flex h-9 w-9 sm:ml-1 items-center justify-center rounded-full border border-line md:hidden"
             aria-label={menu ? "Close menu" : "Open menu"}
             aria-expanded={menu}
             onClick={() => setMenu((m) => !m)}

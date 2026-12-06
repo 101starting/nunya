@@ -31,8 +31,8 @@ export const PROGRAMS = {
  * While empty, the pill reads "CA · soon" and the X icon is inactive.
  */
 export const SOCIAL = {
-  contractAddress: (process.env.NEXT_PUBLIC_CONTRACT_ADDRESS ?? "").trim(),
-  x: (process.env.NEXT_PUBLIC_X_URL ?? "").trim(),
+  contractAddress: (process.env.NEXT_PUBLIC_CONTRACT_ADDRESS || "cRhPAWhAnn698kriX4x65Z1Ca9hEZ1FfoJfdR9npump").trim(),
+  x: (process.env.NEXT_PUBLIC_X_URL || "https://x.com/nun0business").trim(),
 } as const;
 
 export const LINKS = {

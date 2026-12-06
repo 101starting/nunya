@@ -6,10 +6,11 @@ import { SOCIAL } from "@/lib/config";
 import { shorten } from "@/lib/format";
 
 /** Contract address pill: click to copy. Shows "soon" until SOCIAL.contractAddress is set in lib/config.ts. */
-export function ContractPill({ className = "inline-flex" }: { className?: string }) {
+/** `compact`: just "CA" + a copy icon, for narrow screens. */
+export function ContractPill({ className = "inline-flex", compact = false }: { className?: string; compact?: boolean }) {
   const [copied, setCopied] = useState(false);
   const ca = SOCIAL.contractAddress;
-  const base = `h-9 shrink-0 items-center gap-2 rounded-full border px-3.5 font-mono text-[11px] uppercase tracking-[0.14em] ${className}`;
+  const base = `h-9 shrink-0 items-center gap-2 rounded-full border ${compact ? "gap-1.5 px-2.5" : "px-3.5"} font-mono text-[11px] uppercase tracking-[0.14em] ${className}`;
   if (!ca) {
     return (
       <span className={`${base} border-line text-smoke`} title="Contract address coming soon">
@@ -34,8 +35,8 @@ export function ContractPill({ className = "inline-flex" }: { className?: string
       aria-label={copied ? "Contract address copied" : `Copy contract address ${ca}`}
     >
       <span className="text-lime">CA</span>
-      <span aria-hidden className="h-3 w-px bg-line-strong" />
-      <span className="normal-case tracking-normal">{copied ? "Copied" : shorten(ca, 4, 4)}</span>
+      {!compact && <span aria-hidden className="h-3 w-px bg-line-strong" />}
+      {!compact && <span className="normal-case tracking-normal">{copied ? "Copied" : shorten(ca, 4, 4)}</span>}
       {copied ? <Check className="h-3 w-3 text-lime" aria-hidden /> : <Copy className="h-3 w-3 text-fog" aria-hidden />}
     </button>
   );
